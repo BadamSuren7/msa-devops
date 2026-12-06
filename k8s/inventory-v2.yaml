@@ -19,7 +19,7 @@ spec:
     spec:
       containers:
         - name: inventory
-          image: badamsuren/msa-inventory:2e3033d
+          image: badamsuren/msa-inventory:d43454a
           ports:
             - containerPort: 3000
           env:
