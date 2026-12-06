@@ -1,7 +1,7 @@
 import http from 'node:http';
 
 // v2 өөрчлөлт: эндээс false -> true болгоход хариунд агуулахын мэдээлэл нэмэгдэнэ
-export const FEATURES = { warehouseInfo: false };
+export const FEATURES = { warehouseInfo: true };
 
 const CATALOG = {
   'SKU-1001': { name: 'Зөөврийн компьютер', available: 25 },
