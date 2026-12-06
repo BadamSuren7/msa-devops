@@ -19,7 +19,7 @@ spec:
     spec:
       containers:
         - name: order
-          image: badamsuren/msa-order:BOOTSTRAP
+          image: badamsuren/msa-order:2e3033d
           ports:
             - containerPort: 3000
           env:
