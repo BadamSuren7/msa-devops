@@ -1,0 +1,26 @@
+# Нөөцийн сервис: v1 ба v2 Pod-ыг нэг Service сонгоно. Хуваарилалтыг Istio хийнэ.
+apiVersion: v1
+kind: Service
+metadata:
+  name: inventory
+  namespace: shop
+  labels: { app: inventory }
+spec:
+  selector: { app: inventory }
+  ports:
+    - name: http          # Istio протоколыг нэрээр танина
+      port: 3000
+      targetPort: 3000
+---
+apiVersion: networking.istio.io/v1
+kind: DestinationRule
+metadata:
+  name: inventory
+  namespace: shop
+spec:
+  host: inventory
+  subsets:
+    - name: v1
+      labels: { version: v1 }
+    - name: v2
+      labels: { version: v2 }
